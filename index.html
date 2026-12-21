@@ -1,3 +1,22 @@
+ممتاز! بما أن نظام المتصفح هنا يقرأ الملف عند رفعه كصفحة ويب، فسأعطيك أنا الكود الكامل المعدّل جاهزاً هنا مباشرة لتنسخه وتلصقه في GitHub في خطوة واحدة.
+
+ما الجديد في هذا التصميم المعدّل؟
+
+• الواجهة الرئيسية المنظمة: عند فتح التطبيق، يظهر شريط البحث وشريط "عروض بيت الجملة الحصرية" في الأعلى، وأسفله مباشرة شبكة مربعات التصنيفات (3 أعمدة في الموبايل: زيوت، عصائر، مشروبات غازية، سمن، مكرونة، معلبات...) بأيقونات واضحة وعدد الأصناف في كل قسم، بدون زحمة المنتجات العشوائية.
+• تصفح القسم بسهولة: عند الضغط على أي تصنيف (أو الكتابة في شريط البحث)، تفتح منتجات هذا القسم فوراً مع زر واضح "→ الرجوع لكل التصنيفات".
+• الحفاظ على جميع إعداداتك: رابط Google Sheets الخاص بك، رقم الواتساب (201555046466)، اللوجو (icon-192.png.png)، وتنسيق مقاسات الصور كلها محفوظة ومضبوطة 100%.
+
+خطوات تحديث الملف في GitHub (30 ثانية فقط):
+
+1. افتح ملف index.html في مشروعك على GitHub واضغط على علامة القلم ✏️ (Edit this file).
+2. اضغط من لوحة المفاتيح على Ctrl + A لتحديد الكود القديم بالكامل، ثم اضغط Backspace (أو Delete) لمسحه تماماً.
+3. انسخ الكود الجديد بالأسفل بالكامل والصقه مكانه (Ctrl + V).
+4. تنبيه مهم جداً: قبل الحفظ، انزل لسطر const SHEET_CSV_URL = في الكود وتأكد أن رابط ملف Google Sheets الطويل الخاص بك مكتوب بين علامتي التنصيص (لأن النظام هنا قد يختصر الروابط في مربعات الكود؛ فإذا وجدته مختصراً، انسخ رابط الـ CSV من ملفك في Google Sheets والصقه في هذا السطر).
+5. اضغط على الزر الأخضر Commit changes... ثم Commit changes مرة أخرى للحفظ.
+
+انسخ هذا الكود بالكامل:
+
+html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -10,11 +29,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="بيت الجملة">
 <link rel="manifest" href="manifest.json?v=2">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="icon-192.png.png">
+<link rel="apple-touch-icon" href="icon-192.png.png">
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{
   --bg:#F5F6FA; --card:#fff; --primary:#16295A; --primary-2:#24407F;
@@ -30,7 +49,7 @@ input,textarea{font-family:inherit}
 /* Header */
 .header{position:sticky;top:0;z-index:50;background:var(--primary);color:#fff;padding:10px 14px 12px;padding-top:max(10px,env(safe-area-inset-top));box-shadow:0 3px 14px rgba(0,0,0,.18)}
 .top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
 .logo{width:46px;height:46px;border-radius:12px;background:#F5F0E9;display:grid;place-items:center;overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:cover}
 .brand h1{margin:0;font-size:20px;font-weight:800;line-height:1.1}
@@ -52,7 +71,7 @@ input,textarea{font-family:inherit}
 .deal{flex:0 0 78%;max-width:320px;scroll-snap-align:start;background:linear-gradient(135deg,#16295A,#24407F);color:#fff;border-radius:var(--radius);padding:14px;display:flex;gap:12px;align-items:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}
 .deal::after{content:"";position:absolute;left:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(245,163,0,.25)}
 .deal .pic{width:84px;height:84px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:42px;flex:none;overflow:hidden}
-.deal .pic img{width:100%;height:100%;object-fit:contain;padding:8px}
+.deal .pic img{width:auto;height:auto;max-width:80%;max-height:80%;object-fit:contain}
 .deal .info{flex:1;min-width:0;position:relative;z-index:1}
 .deal .nm{font-weight:800;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .deal .pr{margin-top:6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -61,20 +80,34 @@ input,textarea{font-family:inherit}
 .deal .badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px}
 .deal .add-mini{margin-top:8px;background:var(--accent);color:#1d1d1d;font-weight:800;font-size:13px;padding:7px 14px;border-radius:10px}
 
-/* Categories */
-.cats{position:sticky;top:var(--hdr,118px);z-index:40;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 12px;margin:0 -12px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.pill{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:74px;padding:8px 10px;border-radius:14px;background:#fff;color:var(--text);font-weight:700;font-size:12px;box-shadow:var(--shadow);border:2px solid transparent}
-.pill .e{font-size:22px}
+/* Categories Grid (Main View) */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+@media(min-width:620px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){.cat-grid{grid-template-columns:repeat(6,1fr)}}
+.cat-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border:2px solid transparent;transition:transform .12s,border-color .15s}
+.cat-card:active{transform:scale(.96);border-color:var(--accent)}
+.cat-card .ico-box{width:58px;height:58px;border-radius:16px;background:#f0f3fa;display:grid;place-items:center;font-size:32px}
+.cat-card.special{background:linear-gradient(135deg,#fff8eb,#fff);border-color:#ffe0a3}
+.cat-card.special .ico-box{background:#ffe8b8}
+.cat-card .c-nm{font-weight:800;font-size:14px;color:var(--primary);line-height:1.25}
+.cat-card .c-cnt{font-size:11px;font-weight:700;color:var(--muted);background:#f5f6fa;padding:2px 8px;border-radius:999px}
+
+/* Back Bar & Horizontal Pills inside Category */
+.back-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 8px}
+.back-btn{background:#fff;color:var(--primary);font-weight:800;font-size:14px;padding:9px 14px;border-radius:12px;box-shadow:var(--shadow);display:inline-flex;align-items:center;gap:6px}
+.back-btn:active{background:#eef1f8}
+.cats-mini{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:none}
+.cats-mini::-webkit-scrollbar{display:none}
+.pill{flex:none;padding:7px 14px;border-radius:999px;background:#fff;color:var(--text);font-weight:700;font-size:13px;box-shadow:var(--shadow);border:1.5px solid transparent}
 .pill.active{background:var(--primary);color:#fff;border-color:var(--accent)}
 
-/* Grid */
+/* Products Grid */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card .pic img{width:100%;height:100%;object-fit:contain;background:#fff;padding:12px}
-.card .pic{aspect-ratio:1/1;border-radius:12px;background:#f1f3f8;display:grid;place-items:center;font-size:56px;overflow:hidden}
-.card .pic img{width:100%;height:100%;object-fit:contain;background:#fff}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.card .pic{aspect-ratio:1/1;border-radius:12px;background:#fff;border:1px solid #f0f2f7;display:grid;place-items:center;font-size:52px;overflow:hidden}
+.card .pic img{width:auto;height:auto;max-width:78%;max-height:78%;object-fit:contain;background:#fff}
 .card .tag{position:absolute;top:8px;right:8px;background:var(--red);color:#fff;font-weight:800;font-size:11px;padding:2px 8px;border-radius:999px;z-index:2}
 .card .nm{margin:8px 2px 4px;font-weight:700;font-size:14px;line-height:1.4;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .prices{display:flex;align-items:baseline;gap:8px;margin:0 2px 8px;flex-wrap:wrap}
@@ -108,6 +141,7 @@ input,textarea{font-family:inherit}
 .mhead{display:flex;justify-content:space-between;align-items:center}
 .x{background:#eef0f6;width:34px;height:34px;border-radius:50%;font-size:16px}
 .lines{margin:10px 0;border:1px solid #eceef4;border-radius:14px;overflow:hidden}
+يُرجى استخدام الرمز البرمجي بحذر.
 .line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;font-size:14px;font-weight:600;border-bottom:1px solid #f0f1f6}
 .line:last-child{border-bottom:0}
 .line .l-nm{flex:1;min-width:0}
@@ -124,396 +158,330 @@ input,textarea{font-family:inherit}
 .note{font-size:12px;color:var(--muted);text-align:center;margin-top:8px;font-weight:600}
 .toast{position:fixed;top:90px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.show{opacity:1}
-.status{font-size:12px;text-align:center;color:var(--muted);margin:10px 0;font-weight:600}
-.skeleton{background:linear-gradient(90deg,#eceef4 25%,#f6f7fb 37%,#eceef4 63%);background-size:400% 100%;animation:sh 1.3s infinite;border-radius:var(--radius);height:230px}
+.status{font-size:12px;text-align:center;color:var(--muted);margin:14px 0;font-weight:600}
+.skeleton{background:linear-gradient(90deg,#eceef4 25%,#f6f7fb 37%,#eceef4 63%);background-size:400% 100%;animation:sh 1.3s infinite;border-radius:var(--radius);height:130px}
 @keyframes sh{0%{background-position:100% 50%}100%{background-position:0 50%}}
-</style>
-</head>
-<body>
 
-<header class="header" id="hdr">
-  <div class="top-row">
-    <div class="brand">
-      <div class="logo"><img src="icon-192.png.png" alt="بيت الجملة"></div>
-      <div><h1>بيت الجملة</h1><small>أسعار الجملة لحد باب محلك</small></div>
-    </div>
-    <button class="install-btn" id="installBtn">📲 تثبيت التطبيق</button>
-  </div>
-  <div class="search">
-    <span class="ico">🔍</span>
-    <input id="q" type="search" placeholder="ابحث عن صنف، شركة، أو كرتونة..." autocomplete="off">
-    <button class="clear" id="clearQ" aria-label="مسح">✕</button>
-  </div>
-</header>
 
-<main class="wrap">
-  <section id="dealsSec" style="display:none">
-    <div class="section-title"><h2><span class="fire">🔥</span> عروض بيت الجملة الحصرية</h2></div>
-    <div class="deals" id="deals"></div>
-  </section>
+بيت الجملةأسعار الجملة لحد باب محلك
 
-  <nav class="cats" id="cats"></nav>
+📲 تثبيت التطبيق
 
-  <div class="section-title"><h2 id="listTitle">كل الأصناف</h2><span id="count" style="font-size:12px;color:var(--muted);font-weight:700"></span></div>
-  <div class="grid" id="grid">
-    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
-  </div>
-  <div class="status" id="status"></div>
-</main>
 
-<div class="cartbar" id="cartbar">
-  <div class="sum"><div class="c" id="cbCount"></div><div class="t" id="cbTotal"></div></div>
-  <button class="go" id="reviewBtn">مراجعة وإرسال الطلب ←</button>
-</div>
+🔍
 
-<div class="overlay" id="overlay">
-  <div class="modal" role="dialog" aria-modal="true">
-    <div class="mhead"><h3>مراجعة الطلب</h3><button class="x" id="closeM">✕</button></div>
-    <div class="lines" id="lines"></div>
-    <div class="total-row"><span>إجمالي الفاتورة</span><span class="v" id="mTotal"></span></div>
-    <div class="field" id="f-shop"><label>اسم المحل *</label><input id="shop" placeholder="مثال: سوبر ماركت الأمانة"></div>
-    <div class="field" id="f-addr"><label>العنوان بالتفصيل *</label><textarea id="addr" rows="2" placeholder="المحافظة - المدينة - الشارع - علامة مميزة"></textarea></div>
-    <div class="field" id="f-phone"><label>رقم الموبايل *</label><input id="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
-    <div class="field"><label>ملاحظات (اختياري)</label><input id="notes" placeholder="أي ملاحظات على الطلب"></div>
-    <button class="send" id="sendBtn">إرسال الطلب عبر واتساب 💬</button>
-    <div class="note">بياناتك محفوظة على هاتفك ولن تحتاج لكتابتها مرة أخرى.</div>
-  </div>
-</div>
+✕
 
-<div class="toast" id="toast"></div>
+🔥 عروض بيت الجملة الحصرية
+تصفح حسب القسم
 
-<script>
-/* ============================================================
-   ⚙️ الإعدادات — عدّل هذين السطرين فقط
-   ============================================================ */
-// 1) رقم واتساب المخزن بالصيغة الدولية بدون + أو أصفار (مثال مصر: 201001234567)
+
+
+→ كل التصنيفات
+
+
+
+الأصناف
+مراجعة وإرسال الطلب ←
+مراجعة الطلب✕
+
+إجمالي الفاتورة
+اسم المحل *
+العنوان بالتفصيل *
+رقم الموبايل *
+ملاحظات (اختياري)
+إرسال الطلب عبر واتساب 💬
+بياناتك محفوظة على هاتفك ولن تحتاج لكتابتها مرة أخرى.
+
 const WHATSAPP_NUMBER = "201555046466";
-
-// 2) رابط Google Sheets بصيغة CSV
-//    الطريقة: في الشيت اختر: ملف ← مشاركة ← نشر على الويب ← اختر الورقة و "CSV" ← انسخ الرابط والصقه هنا
-//    اتركه فارغاً لعرض البيانات التجريبية.
-const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYgxDOE3XY_aQ3maczp62QiA77kSdF0OZn_GkO5osZ-AI3kHzRfB0SxDmNCe_qhIt2Bq5NeNK9IMEm/pub?gid=0&single=true&output=csv";
-/* ============================================================ */
-
+const SHEET_CSV_URL = "google.com";
 const CURRENCY = "ج.م";
-
-/* بيانات تجريبية للمعاينة الفورية — الأعمدة بالترتيب: name, category, price, old_price, offer, available, image */
-const DEMO = [
- ["زيت عباد الشمس كريستال 800 مل (كرتونة 12)","زيوت وسمن",540,600,"نعم","نعم",""],
- ["زيت ذرة عافية 1.5 لتر (كرتونة 6)","زيوت وسمن",520,570,"نعم","نعم",""],
- ["سمن نباتي الملكة 1 كجم (كرتونة 12)","زيوت وسمن",880,"","لا","نعم",""],
- ["مكرونة الملكة 400 جم (كرتونة 20)","مكرونة وأرز",310,330,"نعم","نعم",""],
- ["مكرونة ريجينا سباجتي 400 جم (كرتونة 20)","مكرونة وأرز",330,"","لا","نعم",""],
- ["أرز مصري فاخر 1 كجم (شيكارة 10)","مكرونة وأرز",265,"","لا","نعم",""],
- ["أرز عنبر 5 كجم (كرتونة 4)","مكرونة وأرز",720,760,"نعم","نعم",""],
- ["عصير جهينة مانجو 235 مل (كرتونة 27)","مشروبات وعصائر",260,"","لا","نعم",""],
- ["بيبسي 1 لتر (كرتونة 12)","مشروبات وعصائر",225,240,"نعم","نعم",""],
- ["مياه معدنية نستله 1.5 لتر (كرتونة 6)","مشروبات وعصائر",95,"","لا","نعم",""],
- ["شاي العروسة 40 كيس (كرتونة 24)","مشروبات وعصائر",410,430,"نعم","نعم",""],
- ["سكر أبيض 1 كجم (كرتونة 12)","بقالة",520,"","لا","نعم",""],
- ["فول مدمس هيرو 400 جم (كرتونة 24)","معلبات",350,"","لا","نعم",""],
- ["تونة جيهان 185 جم (كرتونة 48)","معلبات",1150,1220,"نعم","نعم",""],
- ["صلصة طماطم 320 جم (كرتونة 24)","معلبات",290,"","لا","نعم",""],
- ["مسحوق غسيل أريال 2.5 كجم (كرتونة 4)","منظفات",610,640,"نعم","نعم",""],
- ["سائل جلي فيري 1 لتر (كرتونة 12)","منظفات",480,"","لا","نعم",""],
- ["مناديل فاين 6 رولات (كرتونة 8)","منظفات",360,"","لا","نعم",""],
- ["منظف أرضيات فلاش 1 لتر (كرتونة 12)","منظفات",410,"","لا","لا",""],
- ["لبن كامل الدسم 1 لتر (كرتونة 12)","ألبان",330,"","لا","نعم",""]
-];
-
-/* ---------- أدوات ---------- */
 const $ = s => document.querySelector(s);
-const fmt = n => Number(n).toLocaleString('ar-EG') ;
+const fmt = n => Number(n).toLocaleString('ar-EG');
 const money = n => fmt(Math.round(n*100)/100) + " " + CURRENCY;
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
 const toEnDigits = s => String(s ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 const toNum = v => { const n = parseFloat(toEnDigits(v).replace(/[,،\s]/g,'')); return isNaN(n) ? 0 : n; };
 const isYes = v => ['نعم','yes','y','true','1','متاح','اه','أه'].includes(String(v ?? '').trim().toLowerCase());
 const isNo  = v => ['لا','no','n','false','0','غير متاح','مش متاح'].includes(String(v ?? '').trim().toLowerCase());
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
-
-/* أيقونات الأقسام */
 const CAT_ICONS = [
-  [/زيت|زيوت|سمن/, "🛢️"], [/مكرونة|أرز|ارز|حبوب/, "🍝"], [/مشروب|عصير|مياه|شاي|مياة/, "🥤"],
-  [/معلب/, "🥫"], [/منظف|صابون|غسيل/, "🧼"], [/ألبان|البان|جبن|لبن/, "🧀"],
-  [/بقالة|سكر|ملح|دقيق/, "🛒"], [/حلويات|بسكوت|شيبسي|سناكس/, "🍪"], [/لحوم|دواجن|فراخ/, "🍗"]
+[/زيت|زيوت/, "🛢️"], [/سمن/, "🧈"], [/مكرون/, "🍝"], [/أرز|ارز|حبوب/, "🌾"],
+[/عصير|عصائر/, "🧃"], [/غازية|بيبسي|كولا/, "🥤"], [/طاقة/, "⚡"], [/مياه|مياة/, "💧"],
+[/ساخن|شاي|بن|نسكافيه|كوفي/, "☕"], [/صلص/, "🍅"], [/معلب|تونه|فول/, "🥫"],
+[/منظف|صابون|غسيل/, "🧼"], [/ألبان|البان|جبن|لبن/, "🧀"], [/هاينز|كاتشب|مايونيز/, "🌭"],
+[/بقالة|سكر|ملح|دقيق/, "🛒"], [/حلويات|بسكوت|شيبسي/, "🍪"]
 ];
 const catIcon = c => { for (const [re,i] of CAT_ICONS) if (re.test(c||'')) return i; return "📦"; };
-
-/* CSV parser يدعم علامات الاقتباس والأسطر المتعددة */
 function parseCSV(text){
-  const rows=[]; let row=[], cur='', q=false;
-  text = text.replace(/^\uFEFF/, '');
-  for (let i=0;i<text.length;i++){
-    const ch=text[i];
-    if (q){
-      if (ch==='"'){ if (text[i+1]==='"'){ cur+='"'; i++; } else q=false; }
-      else cur+=ch;
-    } else {
-      if (ch==='"') q=true;
-      else if (ch===','){ row.push(cur); cur=''; }
-      else if (ch==='\n'||ch==='\r'){ if (ch==='\r'&&text[i+1]==='\n') i++; row.push(cur); cur=''; if (row.some(c=>c.trim()!=='')) rows.push(row); row=[]; }
-      else cur+=ch;
-    }
-  }
-  row.push(cur); if (row.some(c=>c.trim()!=='')) rows.push(row);
-  return rows;
+const rows=[]; let row=[], cur='', q=false;
+text = text.replace(/^\uFEFF/, '');
+for (let i=0;i<text.length;i++){
+const ch=text[i];
+if (q){
+if (ch==='"'){ if (text[i+1]==='"'){ cur+='"'; i++; } else q=false; }
+else cur+=ch;
+} else {
+if (ch==='"') q=true;
+else if (ch===','){ row.push(cur); cur=''; }
+else if (ch==='\n'||ch==='\r'){ if (ch==='\r'&&text[i+1]==='\n') i++; row.push(cur); cur=''; if (row.some(c=>c.trim()!=='')) rows.push(row); row=[]; }
+else cur+=ch;
 }
-
+}
+row.push(cur); if (row.some(c=>c.trim()!=='')) rows.push(row);
+return rows;
+}
 function rowsToProducts(rows){
-  const COLS = ['name','category','price','old_price','offer','available','image'];
-  let start = 0, idx = {};
-  const head = rows[0].map(h => h.trim().toLowerCase());
-  if (head.includes('name') && head.includes('price')){ head.forEach((h,i)=> idx[h]=i); start = 1; }
-  else COLS.forEach((c,i)=> idx[c]=i);
-  const out = [];
-  for (let r=start; r<rows.length; r++){
-    const x = rows[r], g = k => (x[idx[k]] ?? '').toString().trim();
-    const name = g('name'); if (!name) continue;
-    if (isNo(g('available'))) continue;          // إخفاء الأصناف غير المتاحة
-    const price = toNum(g('price')); if (!price) continue;
-    const old = toNum(g('old_price'));
-    const offer = isYes(g('offer'));
-    out.push({ id: name, name, category: g('category') || 'أخرى', price, old: old > price ? old : 0, offer, image: g('image') });
-  }
-  return out;
+const COLS = ['name','category','price','old_price','offer','available','image'];
+let start = 0, idx = {};
+const head = rows[0].map(h => h.trim().toLowerCase());
+if (head.includes('name') && head.includes('price')){ head.forEach((h,i)=> idx[h]=i); start = 1; }
+else COLS.forEach((c,i)=> idx[c]=i);
+const out = [];
+for (let r=start; r<rows.length; r++){
+const x = rows[r], g = k => (x[idx[k]] ?? '').toString().trim();
+const name = g('name'); if (!name) continue;
+if (isNo(g('available'))) continue;
+const price = toNum(g('price')); if (!price) continue;
+const old = toNum(g('old_price'));
+const offer = isYes(g('offer'));
+out.push({ id: name, name, category: g('category') || 'أخرى', price, old: old > price ? old : 0, offer, image: g('image') });
 }
-
-/* ---------- الحالة ---------- */
+return out;
+}
 let PRODUCTS = [];
-let cart = lsGet('bg_cart', {});     // {id: qty}
-let activeCat = 'الكل';
+let cart = lsGet('bg_cart', {});
+let activeCat = null; // null = شاشة التصنيفات الرئيسية
 let query = '';
-
-/* ---------- جلب البيانات ---------- */
 async function loadData(){
-  const status = $('#status');
-  if (!SHEET_CSV_URL){
-    PRODUCTS = rowsToProducts([['name','category','price','old_price','offer','available','image'], ...DEMO]);
-    status.textContent = 'عرض بيانات تجريبية — ضع رابط Google Sheets في الإعدادات.';
-    return;
-  }
-  try{
-    const sep = SHEET_CSV_URL.includes('?') ? '&' : '?';
-    const url = SHEET_CSV_URL + sep + 'nocache=' + Date.now() + Math.floor(Math.random()*1e6);
-    const res = await fetch(url, { cache:'no-store' });
-    if (!res.ok) throw new Error(res.status);
-    const text = await res.text();
-    PRODUCTS = rowsToProducts(parseCSV(text));
-    lsSet('bg_last_csv', text);
-    status.textContent = 'تم تحديث الأسعار الآن ✓';
-  }catch(e){
-    const cached = lsGet('bg_last_csv', null);
-    if (cached){
-      PRODUCTS = rowsToProducts(parseCSV(cached));
-      status.textContent = 'لا يوجد اتصال — يتم عرض آخر أسعار محفوظة.';
-    } else {
-      PRODUCTS = rowsToProducts([['name','category','price','old_price','offer','available','image'], ...DEMO]);
-      status.textContent = 'تعذر تحميل الأسعار، يتم عرض بيانات تجريبية.';
-    }
-  }
+const status = $('#status');
+try{
+const sep = SHEET_CSV_URL.includes('?') ? '&' : '?';
+const url = SHEET_CSV_URL + sep + 'nocache=' + Date.now() + Math.floor(Math.random()*1e6);
+const res = await fetch(url, { cache:'no-store' });
+if (!res.ok) throw new Error(res.status);
+const text = await res.text();
+PRODUCTS = rowsToProducts(parseCSV(text));
+lsSet('bg_last_csv', text);
+status.textContent = 'تم تحديث الأسعار الآن ✓';
+}catch(e){
+const cached = lsGet('bg_last_csv', null);
+if (cached){
+PRODUCTS = rowsToProducts(parseCSV(cached));
+status.textContent = 'لا يوجد اتصال — يتم عرض آخر أسعار محفوظة.';
+} else {
+status.textContent = 'جاري تحميل البيانات...';
 }
-
-/* ---------- العرض ---------- */
+}
+}
 const discPct = p => p.old ? Math.round((1 - p.price/p.old)*100) : 0;
-
 function picHTML(p){
-  if (p.image) return `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.parentNode.textContent='${catIcon(p.category)}'">`;
-  return catIcon(p.category);
+if (p.image) return <img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.parentNode.textContent='${catIcon(p.category)}'">;
+return catIcon(p.category);
 }
-
-function renderCats(){
-  const cats = ['الكل'];
-  if (PRODUCTS.some(p=>p.offer)) cats.push('العروض');
-  [...new Set(PRODUCTS.map(p=>p.category))].forEach(c=>cats.push(c));
-  $('#cats').innerHTML = cats.map(c=>{
-    const ic = c==='الكل' ? '🏠' : c==='العروض' ? '🔥' : catIcon(c);
-    return `<button class="pill ${c===activeCat?'active':''}" data-cat="${esc(c)}"><span class="e">${ic}</span>${esc(c)}</button>`;
-  }).join('');
+function getCategoriesList(){
+const map = new Map();
+PRODUCTS.forEach(p => {
+map.set(p.category, (map.get(p.category) || 0) + 1);
+});
+return Array.from(map.entries()).map(([name, count]) => ({ name, count }));
 }
-
 function renderDeals(){
-  const deals = PRODUCTS.filter(p=>p.offer);
-  $('#dealsSec').style.display = deals.length && !query && activeCat==='الكل' ? 'block' : 'none';
-  $('#deals').innerHTML = deals.map(p=>{
-    const d = discPct(p);
-    return `<div class="deal">
-      ${d?`<span class="badge">خصم ${fmt(d)}٪</span>`:`<span class="badge">عرض</span>`}
-      <div class="pic">${picHTML(p)}</div>
-      <div class="info">
-        <div class="nm">${esc(p.name)}</div>
-        <div class="pr"><span class="new">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:''}</div>
-        <button class="add-mini" data-add="${esc(p.id)}">أضف +</button>
-      </div></div>`;
-  }).join('');
+const deals = PRODUCTS.filter(p=>p.offer);
+$('#dealsSec').style.display = (deals.length && !query && activeCat === null) ? 'block' : 'none';
+$('#deals').innerHTML = deals.map(p=>{
+const d = discPct(p);
+return <div class="deal"> ${d?خصم ${fmt(d)}٪:عرض} <div class="pic">${picHTML(p)}</div> <div class="info"> <div class="nm">${esc(p.name)}</div> <div class="pr"><span class="new">${money(p.price)}</span>${p.old?${money(p.old)}:''}</div> <button class="add-mini" data-add="${esc(p.id)}">أضف +</button> </div></div>;
+}).join('');
 }
-
-function filtered(){
-  const q = query.trim().toLowerCase();
-  return PRODUCTS.filter(p=>{
-    if (activeCat==='العروض' && !p.offer) return false;
-    if (activeCat!=='الكل' && activeCat!=='العروض' && p.category!==activeCat) return false;
-    if (q && !(p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))) return false;
-    return true;
-  });
+function renderCategoryGrid(){
+const cats = getCategoriesList();
+const offersCount = PRODUCTS.filter(p => p.offer).length;
+$('#catsCount').textContent = ${fmt(cats.length)} قسم;
+let html = '';
+if (offersCount > 0) {
+html += <button class="cat-card special" data-open-cat="العروض"> <div class="ico-box">🔥</div> <div class="c-nm">العروض الخاصة</div> <div class="c-cnt">${fmt(offersCount)} صنف</div> </button>;
 }
-
-function actHTML(p){
-  const n = cart[p.id] || 0;
-  return n
-    ? `<div class="counter"><button data-inc="${esc(p.id)}" aria-label="زيادة">+</button><span class="q">${fmt(n)}</span><button data-dec="${esc(p.id)}" aria-label="نقص">−</button></div>`
-    : `<button class="add-btn" data-add="${esc(p.id)}">أضف +</button>`;
+html += <button class="cat-card" data-open-cat="الكل"> <div class="ico-box">🏪</div> <div class="c-nm">كل الأصناف</div> <div class="c-cnt">${fmt(PRODUCTS.length)} صنف</div> </button>;
+html += cats.map(c => <button class="cat-card" data-open-cat="${esc(c.name)}"> <div class="ico-box">${catIcon(c.name)}</div> <div class="c-nm">${esc(c.name)}</div> <div class="c-cnt">${fmt(c.count)} صنف</div> </button>).join('');
+$('#catGrid').innerHTML = html;
 }
-
-function renderGrid(){
-  const list = filtered();
-  $('#listTitle').textContent = query ? 'نتائج البحث' : (activeCat==='الكل' ? 'كل الأصناف' : activeCat);
-  $('#count').textContent = fmt(list.length) + ' صنف';
-  if (!list.length){
-    $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="big">🔎</div>لا توجد أصناف مطابقة</div>`;
-    return;
-  }
-  $('#grid').innerHTML = list.map(p=>{
-    const d = discPct(p);
-    return `<div class="card" data-id="${esc(p.id)}">
-      ${p.offer?`<span class="tag">${d?`خصم ${fmt(d)}٪`:'عرض'}</span>`:''}
-      <div class="pic">${picHTML(p)}</div>
-      <div class="nm">${esc(p.name)}</div>
-      <div class="prices"><span class="price">${fmt(p.price)} <small>${CURRENCY}</small></span>${p.old?`<span class="oldp">${fmt(p.old)}</span>`:''}</div>
-      <div class="act">${actHTML(p)}</div>
-    </div>`;
-  }).join('');
+function renderMiniPills(){
+const cats = ['الكل'];
+if (PRODUCTS.some(p=>p.offer)) cats.push('العروض');
+getCategoriesList().forEach(c => cats.push(c.name));
+$('#catsMini').innerHTML = cats.map(c =>
+<button class="pill ${c===activeCat?'active':''}" data-open-cat="${esc(c)}">${esc(c)}</button>
+).join('');
 }
-
-function updateCard(id){
-  const card = [...document.querySelectorAll('.card')].find(c=>c.dataset.id===id);
-  if (card){ const p = PRODUCTS.find(x=>x.id===id); card.querySelector('.act').innerHTML = actHTML(p); }
+function renderProducts(){
+const q = query.trim().toLowerCase();
+const list = PRODUCTS.filter(p => {
+if (!q) {
+if (activeCat === 'العروض' && !p.offer) return false;
+if (activeCat !== 'الكل' && activeCat !== 'العروض' && p.category !== activeCat) return false;
+} else {
+if (!(p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))) return false;
 }
-
-function totals(){
-  let items=0, sum=0;
-  for (const id in cart){ const p = PRODUCTS.find(x=>x.id===id); if (p){ items += cart[id]; sum += cart[id]*p.price; } }
-  return {items, sum};
-}
-
-function renderBar(){
-  const {items,sum} = totals();
-  $('#cartbar').classList.toggle('show', items>0);
-  $('#cbCount').textContent = fmt(items) + (items===1 ? ' كرتونة' : ' كرتونة في السلة');
-  $('#cbTotal').textContent = money(sum);
-}
-
-function setQty(id, n){
-  if (n<=0) delete cart[id]; else cart[id]=n;
-  lsSet('bg_cart', cart);
-  updateCard(id);
-  renderBar();
-  if ($('#overlay').classList.contains('show')) renderModalLines();
-}
-
-/* ---------- الأحداث ---------- */
-document.addEventListener('click', e=>{
-  const t = e.target.closest('[data-add],[data-inc],[data-dec],[data-cat]');
-  if (!t) return;
-  if (t.dataset.add !== undefined){ const id=t.dataset.add; setQty(id,(cart[id]||0)+1); if (t.classList.contains('add-mini')) { toast('تمت الإضافة للسلة ✓'); renderGrid(); } }
-  else if (t.dataset.inc !== undefined){ setQty(t.dataset.inc,(cart[t.dataset.inc]||0)+1); }
-  else if (t.dataset.dec !== undefined){ setQty(t.dataset.dec,(cart[t.dataset.dec]||0)-1); }
-  else if (t.dataset.cat !== undefined){ activeCat=t.dataset.cat; renderCats(); renderDeals(); renderGrid(); window.scrollTo({top:0,behavior:'smooth'}); }
+return true;
 });
-
-const qInput = $('#q');
-qInput.addEventListener('input', ()=>{ query=qInput.value; $('#clearQ').style.display=query?'block':'none'; renderDeals(); renderGrid(); });
-$('#clearQ').addEventListener('click', ()=>{ qInput.value=''; query=''; $('#clearQ').style.display='none'; renderDeals(); renderGrid(); qInput.focus(); });
-
-/* ---------- نافذة الطلب ---------- */
-function renderModalLines(){
-  const ids = Object.keys(cart).filter(id=>PRODUCTS.some(p=>p.id===id));
-  if (!ids.length){ closeModal(); return; }
-  $('#lines').innerHTML = ids.map(id=>{
-    const p = PRODUCTS.find(x=>x.id===id), n = cart[id];
-    return `<div class="line"><div class="l-nm">${esc(p.name)}<div class="l-q">${fmt(n)} × ${money(p.price)}</div></div>
-      <div class="counter" style="width:112px"><button data-inc="${esc(id)}">+</button><span class="q">${fmt(n)}</span><button data-dec="${esc(id)}">−</button></div>
-      <div class="l-t">${money(n*p.price)}</div></div>`;
-  }).join('');
-  $('#mTotal').textContent = money(totals().sum);
+$('#listTitle').textContent = q ? نتائج البحث عن "${query}" : (activeCat || 'كل الأصناف');
+$('#count').textContent = ${fmt(list.length)} صنف;
+if (!list.length){
+$('#grid').innerHTML = <div class="empty" style="grid-column:1/-1"><div class="big">🔍</div>لا توجد أصناف مطابقة</div>;
+return;
 }
-function openModal(){
-  const c = lsGet('bg_customer', {});
-  $('#shop').value = c.shop||''; $('#addr').value = c.addr||''; $('#phone').value = c.phone||'';
-  renderModalLines();
-  $('#overlay').classList.add('show'); document.body.style.overflow='hidden';
+$('#grid').innerHTML = list.map(p => {
+const qty = cart[p.id] || 0;
+const d = discPct(p);
+return <article class="card"> ${p.offer ? ${d?خصم ${fmt(d)}٪:'عرض'}: ''} <div class="pic">${picHTML(p)}</div> <div class="nm">${esc(p.name)}</div> <div class="prices"> <span class="price">${money(p.price)}</span> ${p.old ?${money(p.old)}: ''} </div> <div class="act"> ${qty ?
++
+${fmt(qty)}
+−
+:أضف +} </div> </article>;
+}).join('');
 }
-function closeModal(){ $('#overlay').classList.remove('show'); document.body.style.overflow=''; }
-$('#reviewBtn').addEventListener('click', openModal);
-$('#closeM').addEventListener('click', closeModal);
-$('#overlay').addEventListener('click', e=>{ if (e.target.id==='overlay') closeModal(); });
-
-$('#sendBtn').addEventListener('click', ()=>{
-  const shop=$('#shop').value.trim(), addr=$('#addr').value.trim(), phone=$('#phone').value.trim(), notes=$('#notes').value.trim();
-  ['shop','addr','phone'].forEach(k=>$('#f-'+k).classList.remove('err'));
-  let bad=false;
-  if (!shop){ $('#f-shop').classList.add('err'); bad=true; }
-  if (!addr){ $('#f-addr').classList.add('err'); bad=true; }
-  if (toEnDigits(phone).replace(/\D/g,'').length < 10){ $('#f-phone').classList.add('err'); bad=true; }
-  if (bad){ toast('من فضلك أكمل البيانات المطلوبة'); return; }
-
-  lsSet('bg_customer', {shop, addr, phone});        // حفظ بيانات التاجر
-
-  const {items,sum} = totals();
-  const now = new Date();
-  let msg = `🧾 *طلب جديد - بيت الجملة*\n`;
-  msg += `📅 ${now.toLocaleDateString('ar-EG')} - ${now.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}\n`;
-  msg += `━━━━━━━━━━━━━━\n`;
-  msg += `🏪 *المحل:* ${shop}\n📍 *العنوان:* ${addr}\n📞 *الموبايل:* ${toEnDigits(phone)}\n`;
-  msg += `━━━━━━━━━━━━━━\n*الأصناف:*\n`;
-  let i=1;
-  for (const id in cart){
-    const p = PRODUCTS.find(x=>x.id===id); if(!p) continue;
-    msg += `${i++}. ${p.name}\n    ${cart[id]} × ${p.price} = *${cart[id]*p.price}* ${CURRENCY}\n`;
-  }
-  msg += `━━━━━━━━━━━━━━\n📦 *عدد الكراتين:* ${items}\n💰 *الإجمالي:* ${sum} ${CURRENCY}\n`;
-  if (notes) msg += `📝 *ملاحظات:* ${notes}\n`;
-
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
-
-  // تفريغ السلة بعد الإرسال
-  cart = {}; lsSet('bg_cart', cart);
-  closeModal(); renderGrid(); renderBar();
-  toast('تم تجهيز الطلب في واتساب ✓');
+function updateView(){
+const isSearching = query.trim().length > 0;
+renderDeals();
+if (activeCat === null && !isSearching) {
+$('#catsView').style.display = 'block';
+$('#productsView').style.display = 'none';
+renderCategoryGrid();
+} else {
+$('#catsView').style.display = 'none';
+$('#productsView').style.display = 'block';
+renderMiniPills();
+renderProducts();
+}
+updateCartBar();
+}
+function updateCartBar(){
+let count = 0, total = 0;
+for (const [id, qty] of Object.entries(cart)){
+const p = PRODUCTS.find(x => x.id === id);
+if (p && qty > 0){ count += qty; total += p.price * qty; }
+}
+$('#cbCount').textContent = ${fmt(count)} كرتونة / قطعة;
+$('#cbTotal').textContent = money(total);
+$('#cartbar').classList.toggle('show', count > 0);
+}
+function setQty(id, q){
+if (q <= 0) delete cart[id]; else cart[id] = q;
+lsSet('bg_cart', cart);
+updateView();
+}
+function toast(msg){
+const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('show'), 1800);
+}
+document.addEventListener('click', e => {
+const openCat = e.target.closest('[data-open-cat]');
+if (openCat){
+activeCat = openCat.dataset.openCat;
+window.scrollTo({ top: 0, behavior: 'smooth' });
+updateView();
+return;
+}
+const add = e.target.closest('[data-add]');
+if (add){ setQty(add.dataset.add, 1); toast('تمت الإضافة للسلة ✓'); return; }
+const inc = e.target.closest('[data-inc]');
+if (inc){ setQty(inc.dataset.inc, (cart[inc.dataset.inc]||0) + 1); return; }
+const dec = e.target.closest('[data-dec]');
+if (dec){ setQty(dec.dataset.dec, (cart[dec.dataset.dec]||0) - 1); return; }
 });
-
-function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('show'),1800); }
-
-/* ---------- تثبيت PWA ---------- */
-let deferredPrompt=null;
-const installBtn = $('#installBtn');
-const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredPrompt=e; if(!isStandalone) installBtn.style.display='inline-block'; });
-if (isIOS && !isStandalone) installBtn.style.display='inline-block';
-installBtn.addEventListener('click', async ()=>{
-  if (deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; installBtn.style.display='none'; }
-  else if (isIOS){ alert('لتثبيت التطبيق على الآيفون:\n١) اضغط زر المشاركة (⬆️) في سفاري\n٢) اختر "إضافة إلى الشاشة الرئيسية"'); }
+$('#backBtn').addEventListener('click', () => {
+activeCat = null;
+query = '';
+$('#q').value = '';
+$('#clearQ').style.display = 'none';
+updateView();
 });
-window.addEventListener('appinstalled', ()=>{ installBtn.style.display='none'; });
-
-if ('serviceWorker' in navigator){
-  window.addEventListener('load', ()=> navigator.serviceWorker.register('sw.js').catch(()=>{}));
+$('#homeLogo').addEventListener('click', () => {
+activeCat = null;
+query = '';
+$('#q').value = '';
+$('#clearQ').style.display = 'none';
+updateView();
+});
+$('#q').addEventListener('input', e => {
+query = e.target.value;
+$('#clearQ').style.display = query ? 'block' : 'none';
+updateView();
+});
+$('#clearQ').addEventListener('click', () => {
+query = '';
+$('#q').value = '';
+$('#clearQ').style.display = 'none';
+updateView();
+});
+/* Modal & WhatsApp */
+$('#reviewBtn').addEventListener('click', () => {
+let html = '', total = 0;
+for (const [id, qty] of Object.entries(cart)){
+const p = PRODUCTS.find(x => x.id === id);
+if (!p || qty <= 0) continue;
+const sub = p.price * qty; total += sub;
+html += <div class="line"> <div class="l-nm">${esc(p.name)} <span class="l-q">(${fmt(qty)} × ${fmt(p.price)})</span></div> <div class="l-t">${money(sub)}</div> </div>;
 }
+$('#lines').innerHTML = html;
+$('#mTotal').textContent = money(total);
+const saved = lsGet('bg_customer', {});
+if (saved.shop) $('#shop').value = saved.shop;
+if (saved.addr) $('#addr').value = saved.addr;
+if (saved.phone) $('#phone').value = saved.phone;
+$('#overlay').classList.add('show');
+});
+$('#closeM').addEventListener('click', () => $('#overlay').classList.remove('show'));
+$('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') $('#overlay').classList.remove('show'); });
+$('#sendBtn').addEventListener('click', () => {
+const shop = $('#shop').value.trim();
+const addr = $('#addr').value.trim();
+const phone = $('#phone').value.trim();
+const notes = $('#notes').value.trim();
+$('#f-shop').classList.toggle('err', !shop);
+$('#f-addr').classList.toggle('err', !addr);
+$('#f-phone').classList.toggle('err', !phone);
+if (!shop || !addr || !phone){ toast('يرجى إدخال بيانات المحل والعنوان ورقم الموبايل'); return; }
+lsSet('bg_customer', { shop, addr, phone });
+let msg = *طلب جديد - بيت الجملة* 🛒\n;
+msg += ──────────────\n;
+msg += *المحل:* ${shop}\n;
+msg += *العنوان:* ${addr}\n;
+msg += *الموبايل:* ${phone}\n;
+if (notes) msg += *ملاحظات:* ${notes}\n;
+msg += ──────────────\n*الأصناف المطلوبة:*\n;
+let total = 0, i = 1;
+for (const [id, qty] of Object.entries(cart)){
+const p = PRODUCTS.find(x => x.id === id);
+if (!p || qty <= 0) continue;
+const sub = p.price * qty; total += sub;
+msg += ${i++}. ${p.name}\n   الكمية: *${qty}* × ${p.price} = *${sub} ج.م*\n;
+}
+msg += ──────────────\n;
+msg += *الإجمالي النهائي: ${total} ج.م*;
+window.open(https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}, '_blank');
+});
+/* PWA Install */
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+e.preventDefault();
+deferredPrompt = e;
+$('#installBtn').style.display = 'inline-block';
+});
+$('#installBtn').addEventListener('click', async () => {
+if (!deferredPrompt) return;
+deferredPrompt.prompt();
+await deferredPrompt.userChoice;
+deferredPrompt = null;
+$('#installBtn').style.display = 'none';
+});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+loadData().then(updateView);
 
-/* ---------- تشغيل ---------- */
-function fixStickyOffset(){ document.documentElement.style.setProperty('--hdr', $('#hdr').offsetHeight + 'px'); }
-window.addEventListener('resize', fixStickyOffset);
 
-(async function init(){
-  fixStickyOffset();
-  await loadData();
-  // تنظيف السلة من أصناف لم تعد موجودة
-  for (const id of Object.keys(cart)) if (!PRODUCTS.some(p=>p.id===id)) delete cart[id];
-  lsSet('bg_cart', cart);
-  renderCats(); renderDeals(); renderGrid(); renderBar(); fixStickyOffset();
-})();
-</script>
-</body>
-</html>
+
+<FollowUp>
+انسخ الكود وضعه في **`index.html`** في GitHub، وتأكد من وضع رابط Google Sheets الطويل في سطر `const SHEET_CSV_URL =`، وأخبرني **عندما ترى شبكة التصنيفات الجديدة على موبايلك**!
+</FollowUp>
