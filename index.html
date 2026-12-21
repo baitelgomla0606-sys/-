@@ -47,42 +47,30 @@ input,textarea{font-family:inherit}
 .section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}
 .section-title h2{margin:0;font-size:18px;font-weight:800;color:var(--primary)}
 .section-title .fire{color:var(--red)}
-/* Slider العروض (عريض ومتحرك تلقائياً) */
-.slider{position:relative;margin-top:2px}
-.slides{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--radius);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
-.slides::-webkit-scrollbar{display:none}
-.deal{flex:0 0 100%;width:100%;min-height:176px;scroll-snap-align:start;scroll-snap-stop:always;background:linear-gradient(135deg,#16295A,#24407F);color:#fff;padding:16px;display:flex;gap:14px;align-items:center;position:relative;overflow:hidden}
-.deal::after{content:"";position:absolute;left:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(245,163,0,.22)}
-.deal .pic{width:clamp(104px,33vw,150px);height:clamp(104px,33vw,150px);border-radius:16px;background:#fff;display:grid;place-items:center;font-size:56px;flex:none;overflow:hidden;position:relative;z-index:1}
-.deal .pic img{max-width:78%;max-height:78%;object-fit:contain}
-.deal .info{flex:1;min-width:0;position:relative;z-index:1;display:flex;flex-direction:column;gap:4px}
-.deal .nm{font-weight:800;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.deal .pr{display:flex;flex-direction:column;gap:0;line-height:1.2}
-.deal .old{font-size:13px;text-decoration:line-through;opacity:.7;font-weight:600}
-.deal .new{font-size:27px;font-weight:800;color:var(--accent)}
-.deal .badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px}
-.deal .act{margin-top:6px}
-.deal .add-mini{background:var(--accent);color:#1d1d1d;font-weight:800;font-size:14px;padding:10px 18px;border-radius:12px}
-.deal .add-mini:active{background:var(--accent-d)}
-.deal .counter{max-width:150px;background:rgba(255,255,255,.16)}
-.dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
-.dot{width:8px;height:8px;border-radius:999px;background:#cfd4e2;padding:0;transition:width .25s,background .25s}
-.dot.on{width:22px;background:var(--accent)}
+.deals{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none}
+.deals::-webkit-scrollbar{display:none}
+.deal{flex:0 0 78%;max-width:320px;scroll-snap-align:start;background:linear-gradient(135deg,#16295A,#24407F);color:#fff;border-radius:var(--radius);padding:14px;display:flex;gap:12px;align-items:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.deal::after{content:"";position:absolute;left:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(245,163,0,.25)}
+.deal .pic{width:84px;height:84px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:42px;flex:none;overflow:hidden}
+.deal .pic img{width:100%;height:100%;object-fit:contain;padding:8px}
+.deal .info{flex:1;min-width:0;position:relative;z-index:1}
+.deal .nm{font-weight:800;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.deal .pr{margin-top:6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.deal .new{font-size:19px;font-weight:800;color:var(--accent)}
+.deal .old{font-size:12px;text-decoration:line-through;opacity:.75}
+.deal .badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px}
+.deal .add-mini{margin-top:8px;background:var(--accent);color:#1d1d1d;font-weight:800;font-size:13px;padding:7px 14px;border-radius:10px}
 
 /* Categories grid (الشاشة الرئيسية) */
 .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
 @media(min-width:620px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:900px){.cat-grid{grid-template-columns:repeat(6,1fr)}}
-.cat-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff;color:var(--text);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 6px 10px;min-height:140px;border:2px solid transparent;text-align:center;transition:transform .1s,border-color .15s}
+.cat-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fff;color:var(--text);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 6px 12px;min-height:116px;border:2px solid transparent;text-align:center;transition:transform .1s,border-color .15s}
 .cat-tile:active{transform:scale(.96);border-color:var(--accent)}
-.cat-tile .ph{width:76px;height:76px;border-radius:20px;overflow:hidden;background:#f1f3f8;display:grid;place-items:center;flex:none}
-.cat-tile .ph.fb{font-size:38px}
-.cat-tile .ph img{width:100%;height:100%;object-fit:cover}
-.cat-tile .ph img.pk{object-fit:contain;padding:8px;background:#fff}
+.cat-tile .e{font-size:36px;line-height:1.1}
 .cat-tile .n{font-weight:800;font-size:13px;line-height:1.35;color:var(--primary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%}
 .cat-tile .c{font-weight:700;font-size:11px;color:var(--muted)}
 .cat-tile.hot{background:linear-gradient(135deg,#16295A,#24407F)}
-.cat-tile.hot .ph{background:rgba(255,255,255,.14)}
 .cat-tile.hot .n{color:#fff}
 .cat-tile.hot .c{color:var(--accent)}
 
@@ -164,7 +152,7 @@ input,textarea{font-family:inherit}
   </div>
   <div class="search">
     <span class="ico">🔍</span>
-    <input id="q" type="search" placeholder="بتدور على منتج معين؟" autocomplete="off">
+    <input id="q" type="search" placeholder="ابحث عن صنف، شركة، أو كرتونة..." autocomplete="off">
     <button class="clear" id="clearQ" aria-label="مسح">✕</button>
   </div>
 </header>
@@ -172,22 +160,19 @@ input,textarea{font-family:inherit}
 <main class="wrap">
   <section id="dealsSec" style="display:none">
     <div class="section-title"><h2><span class="fire">🔥</span> عروض بيت الجملة الحصرية</h2></div>
-    <div class="slider" id="slider">
-      <div class="slides" id="deals"></div>
-      <div class="dots" id="dots"></div>
-    </div>
+    <div class="deals" id="deals"></div>
   </section>
 
   <!-- الشاشة الرئيسية: شبكة التصنيفات -->
   <section id="catsSec">
-    <div class="section-title"><h2>🗂️ الأقسام</h2><span id="catsCount" style="font-size:12px;color:var(--muted);font-weight:700"></span></div>
+    <div class="section-title"><h2>🗂️ التصنيفات</h2><span id="catsCount" style="font-size:12px;color:var(--muted);font-weight:700"></span></div>
     <div class="cat-grid" id="catGrid">
-      <div class="skeleton" style="height:140px"></div><div class="skeleton" style="height:140px"></div><div class="skeleton" style="height:140px"></div>
+      <div class="skeleton" style="height:116px"></div><div class="skeleton" style="height:116px"></div><div class="skeleton" style="height:116px"></div>
     </div>
   </section>
 
-  <!-- شاشة القسم / نتائج البحث -->
-  <div class="backbar" id="backBar"><button class="back-btn" id="backBtn">→ الرجوع للأقسام</button></div>
+  <!-- شاشة التصنيف / نتائج البحث -->
+  <div class="backbar" id="backBar"><button class="back-btn" id="backBtn">→ الرجوع لكل التصنيفات</button></div>
 
   <section id="listSec" style="display:none">
     <div class="section-title"><h2 id="listTitle">كل الأصناف</h2><span id="count" style="font-size:12px;color:var(--muted);font-weight:700"></span></div>
@@ -229,19 +214,6 @@ const WHATSAPP_NUMBER = "201555046466";
 //    الطريقة: في الشيت اختر: ملف ← مشاركة ← نشر على الويب ← اختر الورقة و "CSV" ← انسخ الرابط والصقه هنا
 //    اتركه فارغاً لعرض البيانات التجريبية.
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYgxDOE3XY_aQ3maczp62QiA77kSdF0OZn_GkO5osZ-AI3kHzRfB0SxDmNCe_qhIt2Bq5NeNK9IMEm/pub?gid=0&single=true&output=csv";
-/* ============================================================ */
-
-/* ============================================================
-   🖼️ صور الأقسام — اكتب اسم القسم (كما هو في Google Sheets بالظبط) وبجانبه الصورة
-   - الصورة: رابط كامل (https://...) أو اسم ملف مرفوع بجوار index.html على GitHub مثل "oils.png"
-   - أي قسم لا تضع له صورة هنا، تظهر له تلقائياً أول صورة منتج متاحة داخله من الشيت
-   - مثال (شيل علامتي // لتفعيل السطر):
-   ============================================================ */
-const CATEGORY_IMAGES = {
-  // "زيوت وسمن": "oils.png",
-  // "ألبان": "dairy.png",
-  // "معلبات": "https://example.com/canned.jpg",
-};
 /* ============================================================ */
 
 const CURRENCY = "ج.م";
@@ -374,111 +346,34 @@ function picHTML(p){
   return catIcon(p.category);
 }
 
-/* صورة القسم: الصورة المحددة في CATEGORY_IMAGES ← ثم أول صورة منتج في القسم ← ثم الإيموجي */
-function catImgMap(c){
-  const k = String(c||'').trim();
-  for (const key in CATEGORY_IMAGES){ if (String(key).trim()===k && CATEGORY_IMAGES[key]) return String(CATEGORY_IMAGES[key]).trim(); }
-  return '';
-}
-function catPicHTML(c){
-  const srcs = [];
-  const cfg = catImgMap(c);
-  if (cfg) srcs.push(cfg);
-  const prod = PRODUCTS.find(x => x.category===c && x.image);
-  if (prod) srcs.push(prod.image);
-  if (!srcs.length) return `<span class="ph fb">${catIcon(c)}</span>`;
-  return `<span class="ph" data-fb="${esc(catIcon(c))}"><img class="${cfg?'':'pk'}" src="${esc(srcs[0])}" data-next="${esc(JSON.stringify(srcs.slice(1)))}" alt="" loading="lazy" onerror="catImgErr(this)"></span>`;
-}
-function catImgErr(img){
-  let nx = []; try{ nx = JSON.parse(img.dataset.next||'[]'); }catch(e){}
-  if (nx.length){ img.dataset.next = JSON.stringify(nx.slice(1)); img.classList.add('pk'); img.src = nx[0]; }
-  else { const ph = img.parentNode; ph.classList.add('fb'); ph.textContent = ph.dataset.fb || '📦'; }
-}
-
-/* شبكة الأقسام: صورة + اسم + عدد الأصناف */
+/* شبكة التصنيفات: أيقونة + اسم + عدد الأصناف */
 function renderCatGrid(){
   const counts = new Map();
   PRODUCTS.forEach(p => counts.set(p.category, (counts.get(p.category)||0) + 1));
   const offers = PRODUCTS.filter(p=>p.offer).length;
   let html = '';
-  if (offers){
-    const hotPic = catImgMap('العروض') ? catPicHTML('العروض') : `<span class="ph fb">🔥</span>`;
-    html += `<button class="cat-tile hot" data-cat="العروض">${hotPic}<span class="n">العروض</span><span class="c">${fmt(offers)} صنف</span></button>`;
-  }
+  if (offers) html += `<button class="cat-tile hot" data-cat="العروض"><span class="e">🔥</span><span class="n">العروض</span><span class="c">${fmt(offers)} صنف</span></button>`;
   counts.forEach((n, c) => {
-    html += `<button class="cat-tile" data-cat="${esc(c)}">${catPicHTML(c)}<span class="n">${esc(c)}</span><span class="c">${fmt(n)} صنف</span></button>`;
+    html += `<button class="cat-tile" data-cat="${esc(c)}"><span class="e">${catIcon(c)}</span><span class="n">${esc(c)}</span><span class="c">${fmt(n)} صنف</span></button>`;
   });
   $('#catGrid').innerHTML = html || `<div class="empty" style="grid-column:1/-1"><div class="big">📦</div>لا توجد أصناف حالياً</div>`;
-  $('#catsCount').textContent = fmt(counts.size) + ' قسم';
+  $('#catsCount').textContent = fmt(counts.size) + ' تصنيف';
 }
-
-/* ---------- سلايدر العروض ---------- */
-let sliderTimer = null, sliderResume = null, curSlide = 0;
-const slidesEl = $('#deals'), dotsEl = $('#dots');
-
-function slideActHTML(p){
-  const n = cart[p.id] || 0;
-  return n
-    ? `<div class="counter"><button data-inc="${esc(p.id)}" aria-label="زيادة">+</button><span class="q">${fmt(n)}</span><button data-dec="${esc(p.id)}" aria-label="نقص">−</button></div>`
-    : `<button class="add-mini" data-add="${esc(p.id)}">أضف للسلة +</button>`;
-}
-function setDot(i){
-  curSlide = i;
-  [...dotsEl.children].forEach((d,k)=> d.classList.toggle('on', k===i));
-}
-function goSlide(i, smooth=true){
-  const n = slidesEl.children.length; if (!n) return;
-  i = ((i % n) + n) % n;
-  const s = slidesEl.children[i];
-  // يعمل في RTL و LTR: نحسب الإزاحة من مواضع العناصر الفعلية
-  const left = slidesEl.scrollLeft + (s.getBoundingClientRect().left - slidesEl.getBoundingClientRect().left);
-  slidesEl.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
-  setDot(i);
-}
-function stopAuto(){ clearInterval(sliderTimer); sliderTimer = null; }
-function startAuto(){
-  stopAuto();
-  if (slidesEl.children.length < 2 || !isHome() || document.hidden) return;
-  sliderTimer = setInterval(()=> goSlide(curSlide+1), 3500);
-}
-function pauseAuto(){ stopAuto(); clearTimeout(sliderResume); }
-function resumeAutoLater(){ clearTimeout(sliderResume); sliderResume = setTimeout(startAuto, 4500); }
-
-slidesEl.addEventListener('touchstart', pauseAuto, {passive:true});
-slidesEl.addEventListener('touchend', resumeAutoLater, {passive:true});
-slidesEl.addEventListener('touchcancel', resumeAutoLater, {passive:true});
-slidesEl.addEventListener('mouseenter', pauseAuto);
-slidesEl.addEventListener('mouseleave', resumeAutoLater);
-slidesEl.addEventListener('scroll', ()=>{
-  const i = Math.round(Math.abs(slidesEl.scrollLeft) / Math.max(1, slidesEl.clientWidth));
-  if (i !== curSlide && i < slidesEl.children.length) setDot(i);
-}, {passive:true});
-dotsEl.addEventListener('click', e=>{
-  const d = e.target.closest('[data-dot]'); if (!d) return;
-  goSlide(+d.dataset.dot); pauseAuto(); resumeAutoLater();
-});
-document.addEventListener('visibilitychange', ()=>{ if (document.hidden) stopAuto(); else startAuto(); });
 
 function renderDeals(){
   const deals = PRODUCTS.filter(p=>p.offer);
-  const show = deals.length && isHome();
-  $('#dealsSec').style.display = show ? 'block' : 'none';
-  if (!show){ stopAuto(); return; }
-  slidesEl.innerHTML = deals.map(p=>{
+  $('#dealsSec').style.display = deals.length && isHome() ? 'block' : 'none';
+  $('#deals').innerHTML = deals.map(p=>{
     const d = discPct(p);
-    return `<div class="deal" data-id="${esc(p.id)}">
+    return `<div class="deal">
       ${d?`<span class="badge">خصم ${fmt(d)}٪</span>`:`<span class="badge">عرض</span>`}
       <div class="pic">${picHTML(p)}</div>
       <div class="info">
         <div class="nm">${esc(p.name)}</div>
-        <div class="pr">${p.old?`<span class="old">${money(p.old)}</span>`:''}<span class="new">${money(p.price)}</span></div>
-        <div class="act">${slideActHTML(p)}</div>
+        <div class="pr"><span class="new">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:''}</div>
+        <button class="add-mini" data-add="${esc(p.id)}">أضف +</button>
       </div></div>`;
   }).join('');
-  dotsEl.innerHTML = deals.length > 1 ? deals.map((_,i)=>`<button class="dot" data-dot="${i}" aria-label="العرض ${i+1}"></button>`).join('') : '';
-  if (curSlide >= deals.length) curSlide = 0;
-  goSlide(curSlide, false);
-  startAuto();
 }
 
 function filtered(){
@@ -529,11 +424,8 @@ function render(){
 }
 
 function updateCard(id){
-  const p = PRODUCTS.find(x=>x.id===id); if (!p) return;
-  document.querySelectorAll('.card,.deal').forEach(c=>{
-    if (c.dataset.id !== id) return;
-    c.querySelector('.act').innerHTML = c.classList.contains('deal') ? slideActHTML(p) : actHTML(p);
-  });
+  const card = [...document.querySelectorAll('.card')].find(c=>c.dataset.id===id);
+  if (card){ const p = PRODUCTS.find(x=>x.id===id); card.querySelector('.act').innerHTML = actHTML(p); }
 }
 
 function totals(){
@@ -575,7 +467,7 @@ $('#backBtn').addEventListener('click', ()=>{
 document.addEventListener('click', e=>{
   const t = e.target.closest('[data-add],[data-inc],[data-dec],[data-cat]');
   if (!t) return;
-  if (t.dataset.add !== undefined){ const id=t.dataset.add; setQty(id,(cart[id]||0)+1); if (t.classList.contains('add-mini')) { toast('تمت الإضافة للسلة ✓'); } }
+  if (t.dataset.add !== undefined){ const id=t.dataset.add; setQty(id,(cart[id]||0)+1); if (t.classList.contains('add-mini')) { toast('تمت الإضافة للسلة ✓'); render(); } }
   else if (t.dataset.inc !== undefined){ setQty(t.dataset.inc,(cart[t.dataset.inc]||0)+1); }
   else if (t.dataset.dec !== undefined){ setQty(t.dataset.dec,(cart[t.dataset.dec]||0)-1); }
   else if (t.dataset.cat !== undefined){ activeCat=t.dataset.cat; enterSub(); render(); window.scrollTo({top:0,behavior:'smooth'}); }
