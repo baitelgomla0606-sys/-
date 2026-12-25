@@ -780,7 +780,7 @@ function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('sho
 })();
 
 /* ---------- مشاركة التطبيق ---------- */
-$('#shareBtn').addEventListener('click', async ()=>{
+$('#shareBtn')?.addEventListener('click', async ()=>{
   const url = location.href.split('#')[0];
   const title = 'بيت الجملة';
   const text = 'بيت الجملة - أسعار الجملة لحد باب محلك. اطلب من التطبيق:';
