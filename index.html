@@ -206,9 +206,23 @@ input,textarea{font-family:inherit}
   OneSignalDeferred.push(async function(OneSignal) {
     await OneSignal.init({
       appId: "a88dad39-9283-4977-8b65-0c4ddd4b9b63",
+      serviceWorkerOverrideForTypical: true,
       serviceWorkerParam: { scope: "/-/" },
       serviceWorkerPath: "/-/OneSignalSDKWorker.js",
     });
+
+    const btn = document.getElementById('notifBtn');
+    const updateBtn = () => {
+      if (btn) btn.style.display = OneSignal.Notifications.permission ? 'none' : 'inline-block';
+    };
+    updateBtn();
+    OneSignal.Notifications.addEventListener('permissionChange', updateBtn);
+    if (btn) {
+      btn.addEventListener('click', async () => {
+        await OneSignal.Notifications.requestPermission();
+        updateBtn();
+      });
+    }
   });
 </script>
 </head>
