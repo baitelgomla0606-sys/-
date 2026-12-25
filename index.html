@@ -196,7 +196,7 @@ input,textarea{font-family:inherit}
 .skeleton{background:linear-gradient(90deg,#eceef4 25%,#f6f7fb 37%,#eceef4 63%);background-size:400% 100%;animation:sh 1.3s infinite;border-radius:var(--radius);height:230px}
 @keyframes sh{0%{background-position:100% 50%}100%{background-position:0 50%}}
 </style>
-  <script>
+ <script>
   var s = document.createElement('script');
   s.src = 'https://' + 'cdn.' + 'onesignal' + '.com/sdks/web/v16/OneSignalSDK.page.js';
   s.defer = true;
@@ -212,12 +212,12 @@ input,textarea{font-family:inherit}
     });
 
     const btn = document.getElementById('notifBtn');
-    const updateBtn = () => {
-      if (btn) btn.style.display = OneSignal.Notifications.permission ? 'none' : 'inline-block';
-    };
-    updateBtn();
-    OneSignal.Notifications.addEventListener('permissionChange', updateBtn);
     if (btn) {
+      const updateBtn = () => {
+        btn.style.display = OneSignal.Notifications.permission ? 'none' : 'inline-block';
+      };
+      updateBtn();
+      OneSignal.Notifications.addEventListener('permissionChange', updateBtn);
       btn.addEventListener('click', async () => {
         await OneSignal.Notifications.requestPermission();
         updateBtn();
