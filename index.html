@@ -201,6 +201,15 @@ input,textarea{font-family:inherit}
   s.src = 'https://' + 'cdn.' + 'onesignal' + '.com/sdks/web/v16/OneSignalSDK.page.js';
   s.defer = true;
   document.head.appendChild(s);
+
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "a88dad39-9283-4977-8b65-0c4ddd4b9b63",
+      serviceWorkerParam: { scope: "/-/" },
+      serviceWorkerPath: "/-/OneSignalSDKWorker.js",
+    });
+  });
 </script>
 </head>
 <body>
