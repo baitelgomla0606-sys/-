@@ -101,9 +101,17 @@ input,textarea{font-family:inherit}
 .cat-tile .ph.fb{font-size:38px}
 .cat-tile .ph img{width:100%;height:100%;object-fit:cover}
 .cat-tile .ph img.pk{object-fit:contain;padding:8px;background:#fff}
+.cat-tile .ph.col{display:grid;gap:2px;background:#e9ecf4;place-items:stretch}
+.cat-tile .ph.col.c4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.cat-tile .ph.col.c2{grid-template-columns:1fr 1fr}
+.cat-tile .ph.col img{width:100%;height:100%;object-fit:contain;padding:4px;background:#fff}
 .cat-tile .n{font-weight:800;font-size:13px;line-height:1.35;color:var(--primary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%}
 .cat-tile .c{font-weight:700;font-size:11px;color:var(--muted)}
 .cat-tile.hot{background:linear-gradient(135deg,#16295A,#24407F)}
+.cat-tile.all{background:linear-gradient(135deg,#F5A300,#E08E00)}
+.cat-tile.all .n{color:#1d1d1d}
+.cat-tile.all .c{color:#3b2300}
+.cat-tile.all .ph{background:rgba(255,255,255,.4)}
 .cat-tile.hot .ph{background:rgba(255,255,255,.14)}
 .cat-tile.hot .n{color:#fff}
 .cat-tile.hot .c{color:var(--accent)}
@@ -132,6 +140,21 @@ input,textarea{font-family:inherit}
 .counter{display:flex;align-items:center;justify-content:space-between;background:var(--primary);border-radius:12px;padding:4px}
 .counter button{width:42px;height:38px;border-radius:9px;background:#fff;color:var(--primary);font-size:22px;font-weight:800;line-height:1}
 .counter .q{color:#fff;font-weight:800;font-size:17px;min-width:36px;text-align:center}
+/* كروت أصغر: 3 منتجات في السطر على الموبايل (لا يغيّر مقاسات الصور) */
+.grid{grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(5,1fr)}}
+.card .pic{font-size:38px;border-radius:10px}
+.card .tag{top:5px;right:5px;font-size:9.5px;padding:1px 6px}
+.card .nm{font-size:11.5px;line-height:1.35;min-height:31px;margin:6px 1px 3px}
+.card .prices{gap:4px;margin:0 1px 6px}
+.card .price{font-size:14px}
+.card .price small{font-size:9.5px}
+.card .oldp{font-size:10px}
+.card .add-btn{font-size:12px;padding:8px 2px;border-radius:10px}
+.card .counter{border-radius:10px;padding:3px}
+.card .counter button{width:30px;height:30px;font-size:18px;border-radius:8px}
+.card .counter .q{font-size:13.5px;min-width:18px}
 .empty{text-align:center;color:var(--muted);padding:50px 10px;font-weight:700}
 .empty .big{font-size:54px}
 
@@ -374,6 +397,7 @@ function rowsToProducts(rows){
 /* ---------- الحالة ---------- */
 let PRODUCTS = [];
 let cart = lsGet('bg_cart', {});     // {id: qty}
+const ALL_CAT = "كل المنتجات";
 let activeCat = null;                // null = الشاشة الرئيسية (شبكة التصنيفات)
 let query = '';
 
@@ -422,18 +446,45 @@ function catImgMap(c){
   return '';
 }
 function catPicHTML(c){
-  const srcs = [];
   const cfg = catImgMap(c);
-  if (cfg) srcs.push(cfg);
-  const prod = PRODUCTS.find(x => x.category===c && x.image);
-  if (prod) srcs.push(prod.image);
-  if (!srcs.length) return `<span class="ph fb">${catIcon(c)}</span>`;
-  return `<span class="ph" data-fb="${esc(catIcon(c))}"><img class="${cfg?'':'pk'}" src="${esc(srcs[0])}" data-next="${esc(JSON.stringify(srcs.slice(1)))}" alt="" loading="lazy" onerror="catImgErr(this)"></span>`;
+  const fb = esc(catIcon(c));
+  // صورة محددة يدوياً في CATEGORY_IMAGES ← تُعرض وحدها (وإن فشلت نجرب صور المنتجات)
+  if (cfg){
+    const rest = [...new Set(PRODUCTS.filter(x=>x.category===c && x.image).map(x=>x.image))].slice(0,1);
+    return `<span class="ph" data-fb="${fb}"><img src="${esc(cfg)}" data-next="${esc(JSON.stringify(rest))}" alt="" loading="lazy" onerror="catImgErr(this)"></span>`;
+  }
+  // غير ذلك: كولاج من صور عدة منتجات من نفس القسم (حتى 4)
+  const imgs = [...new Set(PRODUCTS.filter(x=>x.category===c && x.image).map(x=>x.image))].slice(0,4);
+  if (!imgs.length) return `<span class="ph fb">${catIcon(c)}</span>`;
+  const n = imgs.length >= 4 ? 4 : (imgs.length >= 2 ? 2 : 1);
+  const use = imgs.slice(0,n);
+  if (n === 1) return `<span class="ph" data-fb="${fb}"><img class="pk" src="${esc(use[0])}" alt="" loading="lazy" onerror="catImgErr(this)"></span>`;
+  return `<span class="ph col c${n}" data-fb="${fb}">${use.map(u=>`<img src="${esc(u)}" alt="" loading="lazy" onerror="colErr(this)">`).join('')}</span>`;
 }
 function catImgErr(img){
   let nx = []; try{ nx = JSON.parse(img.dataset.next||'[]'); }catch(e){}
   if (nx.length){ img.dataset.next = JSON.stringify(nx.slice(1)); img.classList.add('pk'); img.src = nx[0]; }
   else { const ph = img.parentNode; ph.classList.add('fb'); ph.textContent = ph.dataset.fb || '📦'; }
+}
+function colErr(img){
+  const ph = img.parentNode; img.remove();
+  const left = ph.querySelectorAll('img').length;
+  if (!left){ ph.className = 'ph fb'; ph.textContent = ph.dataset.fb || '📦'; }
+  else if (left === 1){ ph.className = 'ph'; ph.querySelector('img').classList.add('pk'); }
+  else if (left < 4) ph.className = 'ph col c2';
+}
+
+/* صورة "كل المنتجات": كولاج من أول صورة في كل قسم */
+function allPicHTML(){
+  const seen = new Set(), imgs = [];
+  for (const p of PRODUCTS){
+    if (p.image && !seen.has(p.category)){ seen.add(p.category); imgs.push(p.image); if (imgs.length===4) break; }
+  }
+  if (!imgs.length) return `<span class="ph fb">🛒</span>`;
+  const n = imgs.length >= 4 ? 4 : (imgs.length >= 2 ? 2 : 1);
+  const use = imgs.slice(0,n);
+  if (n===1) return `<span class="ph" data-fb="🛒"><img class="pk" src="${esc(use[0])}" alt="" loading="lazy" onerror="catImgErr(this)"></span>`;
+  return `<span class="ph col c${n}" data-fb="🛒">${use.map(u=>`<img src="${esc(u)}" alt="" loading="lazy" onerror="colErr(this)">`).join('')}</span>`;
 }
 
 /* شبكة الأقسام: صورة + اسم + عدد الأصناف */
@@ -442,6 +493,7 @@ function renderCatGrid(){
   PRODUCTS.forEach(p => counts.set(p.category, (counts.get(p.category)||0) + 1));
   const offers = PRODUCTS.filter(p=>p.offer).length;
   let html = '';
+  if (PRODUCTS.length) html += `<button class="cat-tile all" data-cat="${ALL_CAT}">${allPicHTML()}<span class="n">${ALL_CAT}</span><span class="c">${fmt(PRODUCTS.length)} صنف</span></button>`;
   if (offers){
     const hotPic = catImgMap('العروض') ? catPicHTML('العروض') : `<span class="ph fb">🔥</span>`;
     html += `<button class="cat-tile hot" data-cat="العروض">${hotPic}<span class="n">العروض</span><span class="c">${fmt(offers)} صنف</span></button>`;
@@ -526,7 +578,7 @@ function filtered(){
   const q = query.trim().toLowerCase();
   return PRODUCTS.filter(p=>{
     if (activeCat==='العروض' && !p.offer) return false;
-    if (activeCat && activeCat!=='العروض' && p.category!==activeCat) return false;
+    if (activeCat && activeCat!=='العروض' && activeCat!==ALL_CAT && p.category!==activeCat) return false;
     if (q && !(p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))) return false;
     return true;
   });
