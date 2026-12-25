@@ -1,4 +1,4 @@
-importScripts("https://onesignal.com");
+importScripts("https://" + "cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
 const CACHE = 'bayt-al-gomla-v3';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png.png', './icon-512.png.png', './icon-maskable-512.png.png'];
