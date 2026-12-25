@@ -1,5 +1,7 @@
-const CACHE = 'bayt-al-gomla-v2';
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+importScripts("https://onesignal.com");
+
+const CACHE = 'bayt-al-gomla-v3';
+const SHELL = ['./', './index.html', './manifest.json', './icon-192.png.png', './icon-512.png.png', './icon-maskable-512.png.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -18,10 +20,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // بيانات الأسعار (Google Sheets) وأي طلب خارجي: دائماً من الشبكة بدون تخزين
   if (url.origin !== location.origin && !/fonts\.(googleapis|gstatic)\.com/.test(url.host)) return;
 
-  // الخطوط: كاش أولاً
   if (/fonts\.(googleapis|gstatic)\.com/.test(url.host)) {
     e.respondWith(
       caches.match(req).then(hit => hit || fetch(req).then(res => {
@@ -31,7 +31,6 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // ملفات التطبيق: الشبكة أولاً ثم الكاش (لتصل التحديثات فوراً)
   e.respondWith(
     fetch(req).then(res => {
       const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res;
